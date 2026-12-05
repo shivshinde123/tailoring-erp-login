@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f5550">
+  <title>Tailoring ERP – Sign in</title>
+
+  <!-- Fonts (optional: falls back to system fonts when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;500;600&display=swap">
+
+  <!-- Libraries (your uploaded files) -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/all.min.css">
+
+  <!-- Our page styles (loaded last so they win) -->
+  <link rel="stylesheet" href="assets/css/login.css">
+</head>
+<body class="lg">
+  <div class="lg-bg" aria-hidden="true"></div>
+
+  <main class="lg-shell">
+    <section class="lg-showcase" aria-label="Shree Swami Samarth Tailoring">
+      <img class="lg-artwork" src="assets/img/login-brand-art.png" alt="Shree Swami Samarth seated above the tailoring logo and fabric">
+    </section>
+
+    <section class="lg-panel" aria-label="Account access">
+      <div class="lg-card">
+        <header class="lg-card-head">
+          <h2 id="authTitle">Login</h2>
+          <p id="authSubtitle" class="lg-visually-hidden">Sign in to manage your tailoring business.</p>
+        </header>
+
+        <section class="lg-auth-view" data-auth-view="login">
+          <form id="loginForm" class="lg-form" novalidate>
+            <div class="lg-field">
+              <i class="fa-regular fa-user lg-ico" aria-hidden="true"></i>
+              <input class="lg-input" id="username" name="username" type="text" placeholder=" " autocomplete="username" required>
+              <label for="username">Username</label>
+            </div>
+
+            <div class="lg-field">
+              <i class="fa-solid fa-lock lg-ico" aria-hidden="true"></i>
+              <input class="lg-input" id="password" name="password" type="password" placeholder=" " autocomplete="current-password" required>
+              <label for="password">Password</label>
+              <button class="lg-eye" type="button" data-toggle-password="password" aria-label="Show password" aria-pressed="false">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="lg-form-options">
+              <label class="lg-check"><input id="rememberMe" name="rememberMe" type="checkbox"><span>Remember me</span></label>
+              <button class="lg-link-button" type="button" data-auth-target="forgot">Forgot Password?</button>
+            </div>
+
+            <p class="lg-msg" data-auth-message role="alert" aria-live="polite"></p>
+            <button class="lg-btn" id="submitBtn" type="submit">
+              <span class="lg-btn-text"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Sign in</span>
+              <span class="lg-spinner" aria-hidden="true"></span>
+            </button>
+          </form>
+          <p class="lg-auth-switch">New user? <button class="lg-link-button" type="button" data-auth-target="register">Register</button></p>
+        </section>
+
+        <section class="lg-auth-view" data-auth-view="register" hidden>
+          <form id="registerForm" class="lg-form" novalidate>
+            <div class="lg-field">
+              <i class="fa-regular fa-user lg-ico" aria-hidden="true"></i>
+              <input class="lg-input" id="registerUsername" name="username" type="text" placeholder=" " autocomplete="username" maxlength="100" required>
+              <label for="registerUsername">Username</label>
+            </div>
+            <div class="lg-field">
+              <i class="fa-solid fa-lock lg-ico" aria-hidden="true"></i>
+              <input class="lg-input" id="registerPassword" name="password" type="password" placeholder=" " autocomplete="new-password" minlength="8" required>
+              <label for="registerPassword">Password (8+ characters)</label>
+              <button class="lg-eye" type="button" data-toggle-password="registerPassword" aria-label="Show password" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+            </div>
+            <div class="lg-field">
+              <i class="fa-solid fa-lock lg-ico" aria-hidden="true"></i>
+              <input class="lg-input" id="registerPasswordConfirm" name="passwordConfirm" type="password" placeholder=" " autocomplete="new-password" minlength="8" required>
+              <label for="registerPasswordConfirm">Confirm password</label>
+            </div>
+            <p class="lg-form-note">New accounts have the same ERP access. Only username and password are required; email recovery works only when a recovery email is saved.</p>
+            <p class="lg-msg" data-auth-message role="alert" aria-live="polite"></p>
+            <button class="lg-btn" type="submit">
+              <span class="lg-btn-text"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Create account</span>
+              <span class="lg-spinner" aria-hidden="true"></span>
+            </button>
+          </form>
+          <p class="lg-auth-switch">Already registered? <button class="lg-link-button" type="button" data-auth-target="login">Sign in</button></p>
+        </section>
+
+        <section class="lg-auth-view" data-auth-view="forgot" hidden>
+          <form id="forgotForm" class="lg-form" novalidate>
+            <div class="lg-field">
+              <i class="fa-regular fa-envelope lg-ico" aria-hidden="true"></i>
+              <input class="lg-input" id="forgotEmail" name="email" type="email" placeholder=" " autocomplete="email" maxlength="254" required>
+              <label for="forgotEmail">Account email</label>
+            </div>
+            <p class="lg-form-note">If the email belongs to an account, we’ll send a password reset link.</p>
+            <p class="lg-msg" data-auth-message role="alert" aria-live="polite"></p>
+            <button class="lg-btn" type="submit">
+              <span class="lg-btn-text"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Send reset link</span>
+              <span class="lg-spinner" aria-hidden="true"></span>
+            </button>
+          </form>
+          <p class="lg-auth-switch"><button class="lg-link-button" type="button" data-auth-target="login">Back to sign in</button></p>
+        </section>
+
+        <section class="lg-auth-view" data-auth-view="reset" hidden>
+          <form id="resetForm" class="lg-form" novalidate>
+            <div class="lg-field">
+              <i class="fa-solid fa-lock lg-ico" aria-hidden="true"></i>
+              <input class="lg-input" id="resetPassword" name="password" type="password" placeholder=" " autocomplete="new-password" minlength="8" required>
+              <label for="resetPassword">New password (8+ characters)</label>
+              <button class="lg-eye" type="button" data-toggle-password="resetPassword" aria-label="Show password" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+            </div>
+            <div class="lg-field">
+              <i class="fa-solid fa-lock lg-ico" aria-hidden="true"></i>
+              <input class="lg-input" id="resetPasswordConfirm" name="passwordConfirm" type="password" placeholder=" " autocomplete="new-password" minlength="8" required>
+              <label for="resetPasswordConfirm">Confirm new password</label>
+            </div>
+            <p class="lg-msg" data-auth-message role="alert" aria-live="polite"></p>
+            <button class="lg-btn" type="submit">
+              <span class="lg-btn-text"><i class="fa-solid fa-key" aria-hidden="true"></i> Update password</span>
+              <span class="lg-spinner" aria-hidden="true"></span>
+            </button>
+          </form>
+          <p class="lg-auth-switch"><button class="lg-link-button" type="button" data-auth-target="login">Back to sign in</button></p>
+        </section>
+
+      </div>
+      <footer class="lg-credit">
+        <img src="assets/img/comtranse.jpeg" alt="" width="36" height="36">
+        <span>Design &amp; Develop by <b>Comtranse Technology Pvt.Ltd.</b></span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

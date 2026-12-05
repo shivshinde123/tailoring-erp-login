@@ -1,0 +1,23 @@
+{
+  "name": "tailoring-erp-login",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tailoring ERP demo with MySQL-backed sign-in",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "setup-env": "node setup-env.js",
+    "setup-db": "node setup-db.js",
+    "create-admin": "node create-admin.js",
+    "set-user-email": "node set-user-email.js",
+    "import-backup": "node import-backup.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "mysql2": "^3.14.1",
+    "nodemailer": "^10.6.2"
+  }
+}

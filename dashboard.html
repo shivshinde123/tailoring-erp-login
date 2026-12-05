@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081b30">
+  <title>Dashboard – Tailoring ERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body class="db">
+  <div class="db-layout">
+    <aside class="db-sidebar" id="sidebar">
+      <a class="db-brand" href="#Dashboard" aria-label="Tailoring ERP dashboard">
+        <span class="db-brand-mark"><img src="assets/img/dashboard-brand.png" alt="Shree Swami Samarth Tailoring logo" width="267" height="200"></span>
+      </a>
+
+      <div class="db-sidebar-scroll">
+        <p class="db-nav-label">MAIN</p>
+        <nav class="db-nav" aria-label="Main navigation">
+          <button class="db-nav-link active" type="button" data-page="overview" aria-current="page"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>Dashboard</span></button>
+        </nav>
+
+        <section class="db-nav-section-block db-nav-section-masters" aria-labelledby="mastersLabel">
+          <p class="db-nav-label" id="mastersLabel">MASTERS</p>
+          <button class="db-nav-link db-nav-section-toggle" type="button" aria-expanded="false" aria-controls="mastersMenu">
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Masters</span><i class="fa-solid fa-chevron-right db-nav-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="db-nav-scroll" id="mastersMenu">
+            <nav class="db-nav" aria-label="Master data">
+              <button class="db-nav-link" type="button" data-page="inventory"><i class="fa-solid fa-tags" aria-hidden="true"></i><span>Category</span></button>
+              <button class="db-nav-link" type="button" data-page="inventory"><i class="fa-solid fa-ruler" aria-hidden="true"></i><span>Unit</span></button>
+              <button class="db-nav-link" type="button" data-page="inventory"><i class="fa-solid fa-box" aria-hidden="true"></i><span>Product</span></button>
+              <button class="db-nav-link" type="button" data-page="customers"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Customer</span></button>
+              <button class="db-nav-link" type="button" data-page="suppliers"><i class="fa-solid fa-truck" aria-hidden="true"></i><span>Supplier</span></button>
+            </nav>
+          </div>
+        </section>
+
+        <section class="db-nav-section-block db-nav-section-transactions" aria-labelledby="transactionsLabel">
+          <p class="db-nav-label" id="transactionsLabel">TRANSACTIONS</p>
+          <button class="db-nav-link db-nav-section-toggle" type="button" aria-expanded="false" aria-controls="transactionsMenu">
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i><span>Transactions</span><i class="fa-solid fa-chevron-right db-nav-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="db-nav-scroll" id="transactionsMenu">
+            <nav class="db-nav" aria-label="Transactions">
+              <button class="db-nav-link" type="button" data-page="purchases"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span>Purchase Entry</span></button>
+              <button class="db-nav-link" type="button" data-page="billing"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i><span>Sales Billing</span></button>
+              <button class="db-nav-link" type="button" data-page="quotations"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>Quotation</span></button>
+              <button class="db-nav-link" type="button" data-page="orders"><i class="fa-solid fa-scissors" aria-hidden="true"></i><span>Tailoring Orders</span><span class="db-nav-count" hidden></span></button>
+              <button class="db-nav-link" type="button" data-page="report-headers"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>Report Header</span></button>
+            </nav>
+          </div>
+        </section>
+
+        <section class="db-nav-section-block db-nav-section-reports" aria-labelledby="reportsLabel">
+          <p class="db-nav-label" id="reportsLabel">REPORTS</p>
+          <button class="db-nav-link db-nav-section-toggle" type="button" aria-expanded="false" aria-controls="reportsMenu">
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Reports</span><i class="fa-solid fa-chevron-right db-nav-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="db-nav-scroll" id="reportsMenu">
+            <nav class="db-nav" aria-label="Reports">
+              <button class="db-nav-link" type="button" data-page="stock-report"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Stock Report</span></button>
+              <button class="db-nav-link" type="button" data-page="reports"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Sales Report</span></button>
+            </nav>
+          </div>
+        </section>
+      </div>
+
+      <div class="db-sidebar-bottom">
+        <p class="db-nav-label">SYSTEM</p>
+        <button class="db-nav-link" id="downloadBackup" type="button" aria-label="Download database backup" title="Download a SQL database backup"><i class="fa-solid fa-database" aria-hidden="true"></i><span>Backup</span></button>
+        <div class="db-sidebar-profile">
+          <span class="db-avatar db-sidebar-profile-avatar" id="sidebarUserAvatar">A</span>
+          <span class="db-sidebar-profile-copy"><strong id="sidebarUserName">Admin</strong><small>Administrator</small></span>
+          <button class="db-sidebar-logout" id="logoutButton" type="button" aria-label="Sign out" title="Sign out"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="db-main">
+      <header class="db-topbar">
+        <button class="db-menu-button" id="menuButton" type="button" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        <div class="db-breadcrumb"><strong id="breadcrumbTitle">Dashboard</strong><small>Welcome to Tailoring ERP</small></div>
+        <div class="db-top-actions">
+          <button class="db-icon-button" type="button" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="db-notification-dot"></span></button>
+          <span class="db-top-divider"></span>
+          <div class="db-user">
+            <span class="db-avatar" id="userAvatar">A</span>
+            <span class="db-user-copy"><strong id="userName">Admin</strong><small>Administrator</small></span>
+            <i class="fa-solid fa-chevron-down db-user-caret"></i>
+          </div>
+        </div>
+      </header>
+
+      <div class="db-content">
+        <section class="db-page active" data-view="overview">
+          <div class="db-page-actions db-overview-actions">
+            <button class="db-secondary-button" type="button" data-page-link="billing"><i class="fa-solid fa-file-invoice-dollar"></i> Billing</button>
+            <button class="db-secondary-button" type="button" data-page-link="purchases"><i class="fa-solid fa-cart-shopping"></i> Purchases</button>
+            <button class="db-primary-button" type="button" data-create="order"><i class="fa-solid fa-plus"></i> Create an order</button>
+          </div>
+
+          <div class="db-stat-grid db-overview-stat-grid">
+            <article class="db-stat-card"><div class="db-stat-top"><span class="db-stat-icon order-total"><i class="fa-solid fa-shirt" aria-hidden="true"></i></span><span class="db-stat-note">Orders</span></div><p>Total Orders</p><strong>0</strong><small>All saved tailoring orders</small></article>
+            <article class="db-stat-card"><div class="db-stat-top"><span class="db-stat-icon order-pending"><i class="fa-solid fa-clock" aria-hidden="true"></i></span><span class="db-stat-note">Open</span></div><p>Pending Orders</p><strong>0</strong><small>Orders not completed or cancelled</small></article>
+            <article class="db-stat-card"><div class="db-stat-top"><span class="db-stat-icon order-delivered"><i class="fa-solid fa-check" aria-hidden="true"></i></span><span class="db-stat-note">Delivered</span></div><p>Delivered Orders</p><strong>0</strong><small>Completed tailoring orders</small></article>
+            <article class="db-stat-card"><div class="db-stat-top"><span class="db-stat-icon purchase-total"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></span><span class="db-stat-note">Purchases</span></div><p>Total Purchase</p><strong>₹0</strong><small>From saved supplier purchases</small></article>
+          </div>
+
+          <div class="db-content-grid db-overview-tables">
+            <article class="db-card db-table-card">
+              <div class="db-card-heading"><div><h2><i class="fa-solid fa-shirt db-overview-table-icon orders" aria-hidden="true"></i>Recent Tailoring Orders</h2></div><button class="db-text-button orders" type="button" data-page-link="orders">View All <i class="fa-solid fa-arrow-right"></i></button></div>
+              <div class="db-table-scroll"><table class="db-table"><thead><tr><th>Order No</th><th>Customer</th><th>Garment</th><th>Delivery</th><th>Status</th></tr></thead><tbody id="overviewOrdersTable"></tbody></table></div>
+            </article>
+            <article class="db-card db-table-card">
+              <div class="db-card-heading"><div><h2><i class="fa-solid fa-receipt db-overview-table-icon sales" aria-hidden="true"></i>Recent Sales</h2></div><button class="db-text-button sales" type="button" data-page-link="billing">View All <i class="fa-solid fa-arrow-right"></i></button></div>
+              <div class="db-table-scroll"><table class="db-table"><thead><tr><th>Bill No</th><th>Customer</th><th>Date</th><th>Amount</th></tr></thead><tbody id="overviewSalesTable"></tbody></table></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="db-page" data-view="orders">
+          <div class="db-page-heading"><div><p class="db-eyebrow">TAILORING WORKFLOW</p><h1 class="db-section-title"><span class="db-section-icon"><i class="fa-solid fa-scissors" aria-hidden="true"></i></span>Tailoring Orders</h1><p>Record garments, measurements, delivery dates, and order progress.</p></div><button class="db-primary-button" type="button" data-create="order"><i class="fa-solid fa-plus"></i> Add Tailoring Order</button></div>
+          <div class="db-stat-grid db-stat-grid-compact"><article class="db-stat-card"><p>All orders</p><strong>24</strong><small>Across all stages</small></article><article class="db-stat-card"><p>In progress</p><strong>16</strong><small>Currently being stitched</small></article><article class="db-stat-card"><p>Ready for pickup</p><strong>5</strong><small>Waiting for customers</small></article><article class="db-stat-card"><p>Due this week</p><strong>8</strong><small class="text-warm">Plan your workload</small></article></div>
+          <article class="db-card db-table-card"><div class="db-card-heading"><div><h2>All orders</h2><p>Search your current and completed orders.</p></div>          <label class="db-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" aria-label="Search orders" placeholder="Search orders..." data-table-search></label></div>
+            <div class="db-table-scroll"><table class="db-table"><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>ITEM</th><th>DUE DATE</th><th>AMOUNT</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="ordersTable"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="db-page" data-view="customers">
+          <div class="db-page-heading"><div><p class="db-eyebrow">RELATIONSHIPS</p><h1 class="db-section-title"><span class="db-section-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>Customers</h1><p>Get to know the people behind every perfect fit.</p></div><button class="db-primary-button" type="button" data-create="customer"><i class="fa-solid fa-plus"></i> Add customer</button></div>
+          <div class="db-stat-grid db-stat-grid-compact"><article class="db-stat-card"><p>Total customers</p><strong>0</strong><small>Saved customer records</small></article><article class="db-stat-card"><p>Phone contacts</p><strong>0</strong><small>Customers with a phone number</small></article><article class="db-stat-card"><p>Customers with orders</p><strong>0</strong><small>Linked to saved orders</small></article><article class="db-stat-card"><p>Email contacts</p><strong>0</strong><small>Customers with an email address</small></article></div>
+          <article class="db-card db-table-card"><div class="db-card-heading"><div><h2>Recent customers</h2><p>Customer details and their latest orders.</p></div><label class="db-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" aria-label="Search customers" placeholder="Search customers..." data-table-search></label></div><div class="db-table-scroll"><table class="db-table"><thead><tr><th>CUSTOMER</th><th>PHONE</th><th>LAST ORDER</th><th>ORDERS</th><th>TOTAL SPENT</th><th>TYPE</th><th>ACTION</th></tr></thead><tbody id="customersTable"></tbody></table></div></article>
+        </section>
+
+        <section class="db-page db-supplier-page" data-view="suppliers">
+          <div class="db-page-heading"><div><p class="db-eyebrow">SUPPLIER DIRECTORY</p><h1 class="db-section-title"><span class="db-section-icon"><i class="fa-solid fa-truck" aria-hidden="true"></i></span>Supplier Master</h1><p>Manage supplier contact details and GST information.</p></div><button class="db-primary-button" type="button" data-create="supplier"><i class="fa-solid fa-plus"></i> Add Supplier</button></div>
+          <article class="db-card db-table-card"><div class="db-card-heading"><div><h2>Supplier Master</h2><p>Your saved supplier contacts.</p></div><label class="db-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" aria-label="Search suppliers" placeholder="Search..." data-table-search></label></div><div class="db-table-scroll"><table class="db-table"><thead><tr><th>SR.</th><th>SUPPLIER NAME</th><th>MOBILE</th><th>EMAIL</th><th>GST NO.</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="suppliersTable"></tbody></table></div></article>
+        </section>
+
+        <section class="db-page" data-view="inventory">
+          <div class="db-page-heading"><div><p class="db-eyebrow">SHOP RESOURCES</p><h1>Inventory</h1><p>Keep an eye on fabric, trims, and supplies.</p></div><button class="db-primary-button" type="button" data-create="inventory"><i class="fa-solid fa-plus"></i> Add item</button></div>
+          <div class="db-stat-grid db-stat-grid-compact"><article class="db-stat-card"><p>Items tracked</p><strong>0</strong><small>Saved stock records</small></article><article class="db-stat-card"><p>Low stock</p><strong class="text-warm">0</strong><small>Items below reorder level</small></article><article class="db-stat-card"><p>Inventory value</p><strong>₹0</strong><small>At recorded unit cost</small></article><article class="db-stat-card"><p>Out of stock</p><strong>0</strong><small class="text-warm">Needs restock</small></article></div>
+          <article class="db-card db-table-card"><div class="db-card-heading"><div><h2>Stock items</h2><p>Check available supplies, sale rates, and reorder levels.</p></div><label class="db-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" aria-label="Search inventory" placeholder="Search inventory..." data-table-search></label></div><div class="db-table-scroll"><table class="db-table"><thead><tr><th>ITEM</th><th>CATEGORY</th><th>IN STOCK</th><th>REORDER LEVEL</th><th>UNIT COST</th><th>SALE RATE</th><th>GST</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="inventoryTable"></tbody></table></div></article>
+        </section>
+
+        <section class="db-page" data-view="purchases">
+          <div class="db-page-heading"><div><p class="db-eyebrow">SUPPLIER TRANSACTIONS</p><h1 class="db-section-title"><span class="db-section-icon"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></span>Purchase Entry</h1><p>Record supplier purchases and payments.</p></div><button class="db-primary-button" type="button" data-create="purchase"><i class="fa-solid fa-plus"></i> Add Purchase Entry</button></div>
+          <div class="db-stat-grid db-stat-grid-compact"><article class="db-stat-card"><p>Purchase entries</p><strong>0</strong><small>Saved supplier transactions</small></article><article class="db-stat-card"><p>Total purchases</p><strong>₹0</strong><small>Recorded purchase value</small></article><article class="db-stat-card"><p>Pending payment</p><strong>₹0</strong><small>Supplier balance recorded</small></article><article class="db-stat-card"><p>Suppliers</p><strong>0</strong><small>Distinct suppliers</small></article></div>
+          <article class="db-card db-table-card"><div class="db-card-heading"><div><h2>Purchase history</h2><p>Search and update supplier transactions.</p></div><label class="db-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" aria-label="Search purchases" placeholder="Search purchases..." data-table-search></label></div><div class="db-table-scroll"><table class="db-table"><thead><tr><th>SUPPLIER</th><th>INVOICE</th><th>DATE</th><th>SUB TOTAL</th><th>AMOUNT</th><th>PAID</th><th>PENDING</th><th>ACTION</th></tr></thead><tbody id="purchasesTable"></tbody></table></div></article>
+        </section>
+
+        <section class="db-page" data-view="quotations">
+          <div class="db-page-heading"><div><p class="db-eyebrow">CUSTOMER ESTIMATES</p><h1 class="db-section-title"><span class="db-section-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span>Quotations</h1><p>Create and manage customer estimates.</p></div><button class="db-primary-button" type="button" data-create="quotation"><i class="fa-solid fa-plus"></i> Create Quotation</button></div>
+          <div class="db-stat-grid db-stat-grid-compact"><article class="db-stat-card"><p>Total quotations</p><strong>0</strong><small>Saved estimates</small></article><article class="db-stat-card"><p>Quoted value</p><strong>₹0</strong><small>Total quotation amount</small></article><article class="db-stat-card"><p>Customers quoted</p><strong>0</strong><small>Distinct customers</small></article><article class="db-stat-card"><p>Average quotation</p><strong>₹0</strong><small>Per saved quotation</small></article></div>
+          <article class="db-card db-table-card"><div class="db-card-heading"><div><h2>Quotation history</h2><p>Review and update saved customer quotations.</p></div><label class="db-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" aria-label="Search quotations" placeholder="Search quotations..." data-table-search></label></div><div class="db-table-scroll"><table class="db-table"><thead><tr><th>QUOTE NO.</th><th>CUSTOMER</th><th>DATE</th><th>VALID UNTIL</th><th>AMOUNT</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="quotationsTable"></tbody></table></div></article>
+        </section>
+
+        <section class="db-page" data-view="billing">
+          <div class="db-page-heading"><div><p class="db-eyebrow">PAYMENTS &amp; INVOICES</p><h1 class="db-section-title"><span class="db-section-icon"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i></span>Sales Billing</h1><p>Create bills, print receipts, and keep payments on track.</p></div><button class="db-primary-button" type="button" data-create="invoice"><i class="fa-solid fa-plus"></i> Add Sale Bill</button></div>
+          <div class="db-stat-grid db-stat-grid-compact"><article class="db-stat-card"><p>Collected</p><strong>₹0</strong><small>From saved paid invoices</small></article><article class="db-stat-card"><p>Outstanding</p><strong class="text-warm">₹0</strong><small>Unpaid invoices</small></article><article class="db-stat-card"><p>Overdue</p><strong>₹0</strong><small>Unpaid invoices past due</small></article><article class="db-stat-card"><p>Invoices issued</p><strong>0</strong><small>Saved invoice records</small></article></div>
+          <article class="db-card db-table-card"><div class="db-card-heading"><div><h2>Sales Billing</h2><p>Search bills by number, date, customer, or mobile.</p></div><label class="db-search"><i class="fa-solid fa-magnifying-glass"></i><input id="invoiceSearch" type="search" aria-label="Search bills" placeholder="Search bills..."></label></div><div class="db-invoice-table-toolbar"><label>Show <select id="invoicePageSize" aria-label="Sales billing entries per page"><option>10</option><option>25</option><option>50</option><option>100</option></select> entries</label></div><div class="db-table-scroll"><table class="db-table"><thead><tr><th>#</th><th>BILL NO.</th><th>DATE</th><th>CUSTOMER</th><th>MOBILE</th><th>SUB TOTAL (₹)</th><th>DISCOUNT (₹)</th><th>PAID (₹)</th><th>REMAINING (₹)</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="invoicesTable"></tbody></table></div><div class="db-report-pagination db-invoice-pagination"><span id="invoiceTableSummary" aria-live="polite"></span><div><button id="invoicePrevious" type="button" aria-label="Previous billing page">‹</button><button id="invoiceNext" type="button" aria-label="Next billing page">›</button></div></div></article>
+        </section>
+
+        <section class="db-page" data-view="report-headers">
+          <div class="db-page-heading"><div><p class="db-eyebrow">BILL &amp; QUOTATION FORMATS</p><h1 class="db-section-title"><span class="db-section-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span>Report Header</h1><p>Configure the terms, bank details, and signature shown on printed documents.</p></div><button class="db-primary-button" type="button" data-create="report-header"><i class="fa-solid fa-plus"></i> Add Report Header</button></div>
+          <article class="db-card db-table-card"><div class="db-card-heading"><div><h2>Document headers</h2><p>Manage invoice and quotation print details.</p></div></div><div class="db-table-scroll"><table class="db-table"><thead><tr><th>SR.</th><th>REPORT HEADER NAME</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="reportHeadersTable"></tbody></table></div></article>
+        </section>
+
+        <section class="db-page" data-view="stock-report">
+          <article class="db-card db-report-panel">
+            <div class="db-card-heading">
+              <div><h2><i class="fa-solid fa-chart-column db-report-title-icon" aria-hidden="true"></i>Stock Report</h2><p>Filter current stock by product category and name.</p></div>
+              <button class="db-report-print-button" type="button" data-print-report><i class="fa-solid fa-print" aria-hidden="true"></i> Print</button>
+            </div>
+            <form class="db-report-filter-form" id="stockReportFilters">
+              <label class="db-report-field">Product Category
+                <select id="stockReportCategory"><option value="">All categories</option></select>
+              </label>
+              <label class="db-report-field">Product
+                <select id="stockReportProduct"><option value="">All products</option></select>
+              </label>
+              <button class="db-report-search-button" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search</button>
+              <button class="db-report-reset-button" id="resetStockReport" type="button">Reset</button>
+            </form>
+            <p class="db-report-print-caption" id="stockReportPrintCaption"></p>
+            <div class="db-report-table-toolbar">
+              <label>Show
+                <select id="stockReportPageSize" aria-label="Stock report entries per page"><option>15</option><option>10</option><option>25</option><option>50</option></select>
+                entries
+              </label>
+              <label class="db-report-table-search">Search
+                <input id="stockReportSearch" type="search" placeholder="Search stock..." aria-label="Search stock report">
+              </label>
+            </div>
+            <div class="db-table-scroll db-report-table-scroll" role="region" aria-label="Stock report entries" tabindex="0">
+              <table class="db-table db-report-table db-stock-report-table">
+                <thead><tr><th scope="col">Product Category</th><th scope="col">Product Name</th><th scope="col">Stock</th></tr></thead>
+                <tbody id="stockReportRows"></tbody>
+              </table>
+            </div>
+            <div class="db-report-pagination">
+              <span id="stockReportSummary" aria-live="polite"></span>
+              <div><button id="stockReportPrevious" type="button" aria-label="Previous stock report page">‹</button><nav class="db-report-page-numbers" id="stockReportPageNumbers" aria-label="Stock report pages"></nav><button id="stockReportNext" type="button" aria-label="Next stock report page">›</button></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="db-page" data-view="reports">
+          <article class="db-card db-report-panel">
+            <div class="db-card-heading">
+              <div><h2><i class="fa-solid fa-chart-line db-report-title-icon sales" aria-hidden="true"></i>Sales Report</h2><p>Review invoices and sales for a selected date range.</p></div>
+              <button class="db-report-print-button" type="button" data-print-report><i class="fa-solid fa-print" aria-hidden="true"></i> Print</button>
+            </div>
+            <form class="db-report-filter-form" id="salesReportFilters">
+              <label class="db-report-field">From Date
+                <input id="salesReportFrom" type="date">
+              </label>
+              <label class="db-report-field">To Date
+                <input id="salesReportTo" type="date">
+              </label>
+              <button class="db-report-search-button" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search</button>
+              <button class="db-report-reset-button" id="resetSalesReport" type="button">Reset</button>
+              <p class="db-report-error" id="salesReportError" role="alert"></p>
+            </form>
+            <p class="db-report-print-caption" id="salesReportPrintCaption"></p>
+          </article>
+          <div class="db-stat-grid db-report-metrics">
+            <article class="db-stat-card db-report-metric green"><div class="db-stat-top"><span class="db-stat-icon green"><i class="fa-solid fa-indian-rupee-sign"></i></span></div><p>Total Sales Amount</p><strong id="reportRevenue">₹0</strong><small>Invoice totals for selected dates</small></article>
+            <article class="db-stat-card db-report-metric blue"><div class="db-stat-top"><span class="db-stat-icon lilac"><i class="fa-solid fa-receipt"></i></span></div><p>Total Bills</p><strong id="reportBillCount">0</strong><small>Invoices for selected dates</small></article>
+            <article class="db-stat-card db-report-metric gold"><div class="db-stat-top"><span class="db-stat-icon peach"><i class="fa-solid fa-users"></i></span></div><p>Total Customers</p><strong id="reportCustomerCount">0</strong><small>Customers with invoices</small></article>
+            <article class="db-stat-card db-report-metric purple"><div class="db-stat-top"><span class="db-stat-icon lilac"><i class="fa-solid fa-chart-pie"></i></span></div><p>Average Bill</p><strong id="reportAverageInvoice">₹0</strong><small>Per invoice</small></article>
+          </div>
+          <article class="db-card db-table-card db-sales-report-table">
+            <div class="db-card-heading"><div><h2>Sales Details</h2><p>Invoice totals from your saved sales records.</p></div></div>
+            <div class="db-report-table-toolbar">
+              <label>Show
+                <select id="salesReportPageSize" aria-label="Sales report entries per page"><option selected>10</option><option>15</option><option>25</option><option>50</option></select>
+                entries
+              </label>
+              <label class="db-report-table-search">Search
+                <input id="salesReportSearch" type="search" placeholder="Search sales..." aria-label="Search sales report">
+              </label>
+            </div>
+            <div class="db-table-scroll db-report-table-scroll" role="region" aria-label="Sales report entries" tabindex="0">
+              <table class="db-table db-report-table db-sales-report-data-table">
+                <thead><tr><th scope="col">Bill No.</th><th scope="col">Date</th><th scope="col">Customer</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead>
+                <tbody id="salesReportRows"></tbody>
+              </table>
+            </div>
+            <div class="db-report-pagination">
+              <span id="salesReportSummary" aria-live="polite"></span>
+              <div><button id="salesReportPrevious" type="button" aria-label="Previous sales report page">‹</button><nav class="db-report-page-numbers" id="salesReportPageNumbers" aria-label="Sales report pages"></nav><button id="salesReportNext" type="button" aria-label="Next sales report page">›</button></div>
+            </div>
+          </article>
+          <article class="db-card db-report-card db-report-analytics"><div class="db-card-heading"><div><h2>Monthly sales</h2><p>Sales totals for the last seven months.</p></div></div><div class="db-report-bars"><div data-report-month="0"><span></span><small></small><b></b></div><div data-report-month="1"><span></span><small></small><b></b></div><div data-report-month="2"><span></span><small></small><b></b></div><div data-report-month="3"><span></span><small></small><b></b></div><div data-report-month="4"><span></span><small></small><b></b></div><div data-report-month="5"><span></span><small></small><b></b></div><div data-report-month="6"><span></span><small></small><b></b></div></div></article>
+          <article class="db-card db-insight-card db-report-analytics"><span class="db-insight-icon"><i class="fa-solid fa-lightbulb"></i></span><div><h2>Shop insight</h2><p id="reportInsight">Add sales and orders to see business insights.</p></div></article>
+        </section>
+        <footer class="db-credit">
+          <img src="assets/img/comtranse.jpeg" alt="" width="36" height="36">
+          <span>Design &amp; Develop by <strong>Comtranse Technology Pvt.Ltd.</strong></span>
+          <span class="db-credit-motto">Stitching Dreams... With Devotion...</span>
+        </footer>
+        <div class="db-toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </main>
+  </div>
+  <dialog class="db-dialog" id="recordDialog" aria-labelledby="dialogTitle">
+    <form id="recordForm">
+      <div class="db-dialog-heading"><h2 id="dialogTitle">Add record</h2><button class="db-icon-button" id="closeDialog" type="button" aria-label="Close">×</button></div>
+      <div class="db-dialog-fields" id="dialogFields"></div>
+      <p class="db-dialog-error" id="dialogError" role="alert"></p>
+      <div class="db-dialog-actions"><button class="db-select-button" id="cancelDialog" type="button">Cancel</button><button class="db-primary-button" id="saveRecord" type="submit">Save</button></div>
+    </form>
+  </dialog>
+  <dialog class="db-dialog db-quick-supplier-dialog" id="quickSupplierDialog" aria-labelledby="quickSupplierTitle">
+    <form id="quickSupplierForm">
+      <div class="db-dialog-heading"><h2 id="quickSupplierTitle">Add New Supplier</h2><button class="db-icon-button" id="closeQuickSupplierDialog" type="button" aria-label="Close">×</button></div>
+      <div class="db-quick-supplier-fields">
+        <label class="db-dialog-field">Supplier name<input name="name" type="text" required maxlength="200" placeholder="Enter supplier name"></label>
+        <label class="db-dialog-field">Mobile<input name="mobile" type="tel" required maxlength="30" placeholder="Enter mobile number"></label>
+        <label class="db-dialog-field">Email<input name="email" type="email" maxlength="254" placeholder="email@example.com"></label>
+        <label class="db-dialog-field">GST No<input name="gstNumber" type="text" maxlength="15" placeholder="Optional GST number"></label>
+      </div>
+      <p class="db-dialog-error" id="quickSupplierError" role="alert"></p>
+      <div class="db-dialog-actions"><button class="db-select-button" id="cancelQuickSupplier" type="button">Cancel</button><button class="db-primary-button" id="saveQuickSupplier" type="submit">Save Supplier</button></div>
+    </form>
+  </dialog>
+  <dialog class="db-dialog db-backup-dialog" id="backupDialog" aria-labelledby="backupDialogTitle">
+    <div class="db-dialog-content">
+      <div class="db-dialog-heading"><h2 id="backupDialogTitle">Download database backup?</h2><button class="db-icon-button" id="closeBackupDialog" type="button" aria-label="Close">×</button></div>
+      <p class="db-dialog-description">This creates a SQL backup of your tailoring business data and downloads it to this device.</p>
+      <p class="db-dialog-error" id="backupError" role="alert"></p>
+      <div class="db-dialog-actions"><button class="db-select-button" id="cancelBackup" type="button">Cancel</button><button class="db-primary-button" id="confirmBackupDownload" type="button"><i class="fa-solid fa-download" aria-hidden="true"></i> Download Backup</button></div>
+    </div>
+  </dialog>
+  <dialog class="db-dialog db-bill-dialog" id="billDialog" aria-labelledby="billDialogTitle">
+    <div class="db-bill-toolbar"><h2 id="billDialogTitle">Bill preview</h2><div><button class="db-secondary-button" id="printBill" type="button"><i class="fa-solid fa-print" aria-hidden="true"></i> Print</button><button class="db-icon-button" id="closeBill" type="button" aria-label="Close">×</button></div></div>
+    <article class="db-print-document" id="billPreview"></article>
+  </dialog>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
