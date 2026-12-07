@@ -66,8 +66,8 @@ DATABASE AND LOGIN
   db/schema.sql creates the application database and tables.
   Do not insert plain-text passwords into SQL. Create users with
   npm run create-admin; it hashes passwords before storing them.
-  New-user registration is open and requires only a username and password;
-  new accounts have the same ERP access as the administrator. Email recovery
+  Public registration is disabled. Create approved accounts with
+  npm run create-admin; every account has the same ERP access. Email recovery
   works only for accounts with a saved recovery email. Password reset links
   are single-use and expire after one hour; the database stores only a hash of
   each reset token.

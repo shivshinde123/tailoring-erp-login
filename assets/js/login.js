@@ -4,7 +4,7 @@
   var authSubtitle = document.getElementById('authSubtitle');
   var titles = {
     login: ['Login', 'Sign in to manage your tailoring business.'],
-    register: ['Create account', 'Register a new Tailoring ERP account.'],
+    'static-preview': ['Public preview', 'Tailoring ERP public website.'],
     forgot: ['Forgot password?', 'Enter the email address linked to your account.'],
     reset: ['Reset password', 'Choose a new password for your account.']
   };
@@ -91,26 +91,6 @@
     });
   });
 
-  document.getElementById('registerForm').addEventListener('submit', function (event) {
-    event.preventDefault();
-    var form = event.currentTarget;
-    var username = document.getElementById('registerUsername').value.trim();
-    var password = document.getElementById('registerPassword').value;
-    var confirmation = document.getElementById('registerPasswordConfirm').value;
-    if (!username) return setStatus(form, 'Please enter a username.', false);
-    if (password.length < 8) return setStatus(form, 'Use a password with at least 8 characters.', false);
-    if (password !== confirmation) return setStatus(form, 'The passwords do not match.', false);
-
-    submitRequest(form, '/api/register', {
-      username: username,
-      password: password
-    }, function () {
-      showView('login');
-      document.getElementById('username').value = username;
-      setStatus(document.getElementById('loginForm'), 'Account created. You can now sign in.', true);
-    });
-  });
-
   document.getElementById('forgotForm').addEventListener('submit', function (event) {
     event.preventDefault();
     var form = event.currentTarget;
@@ -140,6 +120,11 @@
       setStatus(document.getElementById('loginForm'), 'Password updated. Sign in with your new password.', true);
     });
   });
+
+  if (window.location.hostname.toLowerCase().endsWith('.github.io')) {
+    showView('static-preview');
+    return;
+  }
 
   var queryToken = new URLSearchParams(window.location.search).get('reset');
   if (queryToken) {

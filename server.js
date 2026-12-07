@@ -139,34 +139,8 @@ app.post('/api/login', async function (request, response) {
   }
 });
 
-app.post('/api/register', async function (request, response) {
-  const body = request.body && typeof request.body === 'object' ? request.body : {};
-  const username = typeof body.username === 'string' ? body.username.trim() : '';
-  const rawEmail = typeof body.email === 'string' ? body.email.trim() : '';
-  const email = rawEmail ? normalizeEmail(rawEmail) : null;
-  const password = typeof body.password === 'string' ? body.password : '';
-
-  if (isRateLimited(request, 'register', 5, 60 * 60 * 1000)) {
-    return response.status(429).json({ error: 'Too many registration attempts. Please try again later.' });
-  }
-  if (!username || username.length > 100 || (rawEmail && !email) || !password || password.length < 8 || password.length > 1024) {
-    return response.status(400).json({ error: 'Enter a username and password with at least 8 characters; if provided, email must be valid.' });
-  }
-
-  try {
-    const passwordHash = await hashPassword(password);
-    await pool.execute(
-      'INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)',
-      [username, email, passwordHash]
-    );
-    response.status(201).json({ message: 'Account created.' });
-  } catch (error) {
-    if (error.code === 'ER_DUP_ENTRY') {
-      return response.status(409).json({ error: 'That username or email is already registered.' });
-    }
-    console.error('Account registration failed:', error);
-    response.status(500).json({ error: 'Unable to create the account right now.' });
-  }
+app.post('/api/register', function (request, response) {
+  response.status(403).json({ error: 'Account registration is disabled. Contact the administrator for access.' });
 });
 
 app.post('/api/forgot-password', async function (request, response) {
@@ -1061,13 +1035,19 @@ async function start() {
   await pool.query('SELECT id FROM users LIMIT 0');
   await pool.query('SELECT user_id FROM password_reset_tokens LIMIT 0');
   const port = Number(process.env.PORT || 3000);
-  app.listen(port, '127.0.0.1', function () {
+  const host = isProduction ? '0.0.0.0' : '127.0.0.1';
+  if (isProduction) app.set('trust proxy', 1);
+  app.listen(port, host, function () {
     console.log('Tailoring ERP is available at http://127.0.0.1:' + port);
   });
 }
 
-start().catch(async function (error) {
-  console.error('Could not start the app. Check MySQL, .env, and db/schema.sql:', error.message);
-  await pool.end();
-  process.exit(1);
-});
+if (require.main === module) {
+  start().catch(async function (error) {
+    console.error('Could not start the app. Check MySQL, .env, and db/schema.sql:', error.message);
+    await pool.end();
+    process.exit(1);
+  });
+} else {
+  module.exports = app;
+}

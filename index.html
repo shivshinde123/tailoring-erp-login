@@ -61,35 +61,11 @@
               <span class="lg-spinner" aria-hidden="true"></span>
             </button>
           </form>
-          <p class="lg-auth-switch">New user? <button class="lg-link-button" type="button" data-auth-target="register">Register</button></p>
+          <p class="lg-auth-switch">Sign-in access is managed by the administrator.</p>
         </section>
 
-        <section class="lg-auth-view" data-auth-view="register" hidden>
-          <form id="registerForm" class="lg-form" novalidate>
-            <div class="lg-field">
-              <i class="fa-regular fa-user lg-ico" aria-hidden="true"></i>
-              <input class="lg-input" id="registerUsername" name="username" type="text" placeholder=" " autocomplete="username" maxlength="100" required>
-              <label for="registerUsername">Username</label>
-            </div>
-            <div class="lg-field">
-              <i class="fa-solid fa-lock lg-ico" aria-hidden="true"></i>
-              <input class="lg-input" id="registerPassword" name="password" type="password" placeholder=" " autocomplete="new-password" minlength="8" required>
-              <label for="registerPassword">Password (8+ characters)</label>
-              <button class="lg-eye" type="button" data-toggle-password="registerPassword" aria-label="Show password" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
-            </div>
-            <div class="lg-field">
-              <i class="fa-solid fa-lock lg-ico" aria-hidden="true"></i>
-              <input class="lg-input" id="registerPasswordConfirm" name="passwordConfirm" type="password" placeholder=" " autocomplete="new-password" minlength="8" required>
-              <label for="registerPasswordConfirm">Confirm password</label>
-            </div>
-            <p class="lg-form-note">New accounts have the same ERP access. Only username and password are required; email recovery works only when a recovery email is saved.</p>
-            <p class="lg-msg" data-auth-message role="alert" aria-live="polite"></p>
-            <button class="lg-btn" type="submit">
-              <span class="lg-btn-text"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Create account</span>
-              <span class="lg-spinner" aria-hidden="true"></span>
-            </button>
-          </form>
-          <p class="lg-auth-switch">Already registered? <button class="lg-link-button" type="button" data-auth-target="login">Sign in</button></p>
+        <section class="lg-auth-view" data-auth-view="static-preview" hidden>
+          <p class="lg-form-note">This public GitHub Pages preview is static. Sign-in, password recovery, and live business data require the hosted application server.</p>
         </section>
 
         <section class="lg-auth-view" data-auth-view="forgot" hidden>
